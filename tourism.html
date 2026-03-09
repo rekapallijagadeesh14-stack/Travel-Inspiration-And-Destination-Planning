@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incredible India Next | Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --surface: #ffffff;
+      --text: #1f1a14;
+      --muted: #63574a;
+      --orange: #ff6a00;
+      --saffron: #ff8f1f;
+      --teal: #0d8c7d;
+      --blue: #0e5aa7;
+      --shadow: 0 18px 44px rgba(15, 15, 20, 0.14);
+      --radius-xl: 28px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, #ffd4af 0%, transparent 35%),
+        radial-gradient(circle at 88% 4%, #b8e6df 0%, transparent 28%),
+        linear-gradient(180deg, #fefcf7 0%, #f3efe7 100%);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 106, 0, 0.2);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--orange);
+      backdrop-filter: blur(8px);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .header-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--orange);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--orange), #d35400);
+      box-shadow: 0 10px 24px rgba(255, 106, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      opacity: 0.5;
+      filter: saturate(1.15) contrast(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(248,245,239,0.9), rgba(248,245,239,0.55));
+      z-index: -2;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(24px);
+      opacity: 0.45;
+    }
+
+    .hero::before {
+      width: 200px;
+      height: 200px;
+      background: #ffbf8f;
+      top: 24px;
+      right: 4%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 190px;
+      height: 190px;
+      background: #8ecfc5;
+      bottom: 10px;
+      left: 5%;
+      animation: float 7s ease-in-out infinite reverse;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin-top: 14px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      margin-top: 14px;
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.02rem;
+    }
+
+    .hero-cta {
+      margin-top: 24px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-box {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .input {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: var(--orange);
+      font-size: 1.2rem;
+    }
+
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.5rem, 2.7vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .section p {
+      color: var(--muted);
+    }
+
+    .destinations {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 245px;
+      position: relative;
+      box-shadow: var(--shadow);
+      color: #fff;
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background-size: cover;
+      background-position: center;
+      animation: fadeInUp 0.9s forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.72) 90%);
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      padding: 18px;
+      z-index: 1;
+    }
+    .card:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(4) { background-image: url("https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(5) { background-image: url("https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(6) { background-image: url("https://images.unsplash.com/photo-1561361058-c24cecae35ca?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(7) { background-image: url("https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(8) { background-image: url("https://images.unsplash.com/photo-1609947017136-9daf32a5eb16?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(9) { background-image: url("https://images.unsplash.com/photo-1621857093087-6d3d9a8968da?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(10) { background-image: url("https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(11) { background-image: url("https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80"); }
+    .card:nth-child(12) { background-image: url("https://images.unsplash.com/photo-1590766940554-634a7ed41450?auto=format&fit=crop&w=1200&q=80"); }
+
+    .experiences {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .experience {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 18px rgba(10, 10, 20, 0.07);
+    }
+
+    .experience h3 {
+      margin-bottom: 8px;
+      color: var(--blue);
+    }
+
+    .itinerary {
+      background: linear-gradient(135deg, #fff 0%, #f6f0e5 100%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .plan-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 14px;
+    }
+
+    .plan-card h3 {
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .plan-card p {
+      margin-bottom: 8px;
+    }
+
+    .plan-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .plan-card li {
+      margin-bottom: 4px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .day {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .day strong {
+      color: var(--orange);
+    }
+
+    .booking-flow {
+      background: linear-gradient(135deg, #fff 0%, #eef5ff 100%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .flow-card {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .flow-card h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .flow-fields {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .payment-toggle {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pay-mode {
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-mode.active {
+      background: #fff3e8;
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .pay-panel {
+      display: none;
+    }
+
+    .pay-panel.active {
+      display: block;
+    }
+
+    .preview-box {
+      background: #fffaf3;
+      border: 1px dashed rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .budget-item {
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f7faff;
+      font-size: 0.85rem;
+    }
+
+    .budget-item b {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .tracker {
+      margin-top: 12px;
+    }
+
+    .transport-logo {
+      font-size: 1.5rem;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .track-line {
+      width: 100%;
+      height: 12px;
+      background: #e5edf7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .track-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0d8c7d, #36c0b0);
+      transition: width 0.4s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: #e9f9f5;
+      color: #0b7568;
+      border: 1px solid #b7e9df;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .food-box {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .food-box h4 {
+      color: var(--orange);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .food-box ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .payment-status {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 700;
+    }
+
+    .payment-status.success {
+      display: block;
+      background: #e7f8ee;
+      border: 1px solid #a9e0bc;
+      color: #126537;
+    }
+    .booking-flow {
+      animation: paymentGlow 3s ease-in-out infinite;
+    }
+
+    .pay-panel.active {
+      animation: panelSlide 0.4s ease;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 96px;
+      box-shadow: var(--shadow);
+      transform: translateY(16px);
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: #fff;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 96px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item p {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+
+    .gallery-item.active {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .place-details {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(10, 20, 30, 0.08);
+    }
+
+    .place-details.show {
+      display: grid;
+    }
+
+    .place-details img {
+      width: 120px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .place-details h4 {
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .reveal {
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.55s ease, opacity 0.55s ease;
+    }
+
+    .reveal.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @keyframes paymentGlow {
+      0%, 100% { box-shadow: 0 16px 40px rgba(20, 70, 130, 0.14); }
+      50% { box-shadow: 0 20px 46px rgba(255, 106, 0, 0.2); }
+    }
+
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .review {
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(10, 20, 30, 0.08);
+    }
+
+    .review b {
+      display: block;
+      margin-top: 10px;
+      color: var(--blue);
+    }
+
+    .faq {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 12px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p {
+      margin-top: 8px;
+    }
+
+    .newsletter {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #0f4e8d, #0a7f70);
+      color: #fff;
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter .input {
+      min-width: 260px;
+      border: none;
+    }
+
+    footer {
+      padding: 36px 0 50px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .destinations,
+      .experiences,
+      .plan-grid,
+      .flow-grid,
+      .timeline,
+      .reviews,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header-wrap {
+        min-height: auto;
+        padding: 12px 0;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero-grid,
+      .destinations,
+      .experiences,
+      .plan-grid,
+      .flow-grid,
+      .timeline,
+      .reviews,
+      .search-row,
+      .quick-stats,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a class="logo" href="#">Incredible<span>India</span> Next</a>
+      <nav class="nav">
+        <a href="#destinations">Destinations</a>
+        <a href="#experiences">Experiences</a>
+        <a href="#itinerary">Itineraries</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <a class="btn btn-primary" id="planTripBtn" href="#booking-flow">Plan Trip</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1400&q=80">
+        <source src="https://cdn.pixabay.com/video/2020/06/16/41915-431419658_large.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Trending 2026 Routes</span>
+          <h1>Travel Inspiration <span>and</span> Destination Planning</h1>
+          <p>From Himalayan trails to Goa sunsets and royal forts in Rajasthan, discover handpicked routes, curated stays, and culture-first travel built for new-generation explorers.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="startExploreBtn" href="#destinations">Start Exploring</a>
+            <a class="btn ghost" id="viewPlanBtn" href="#itinerary">View Sample Plan</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <span class="pill">AI Trip Finder</span>
+          <div class="search-box">
+            <div class="search-row">
+              <input class="input" type="text" placeholder="Destination">
+              <input class="input" type="text" placeholder="Travel Month">
+            </div>
+            <div class="search-row">
+              <input class="input" type="text" placeholder="Budget Range">
+              <input class="input" type="text" placeholder="Trip Type">
+            </div>
+            <button class="btn btn-primary" id="findRouteBtn" type="button">Find Routes</button>
+          </div>
+          <div class="quick-stats">
+            <div class="stat"><h3>400+</h3><p>Local Hosts</p></div>
+            <div class="stat"><h3>120+</h3><p>Routes</p></div>
+            <div class="stat"><h3>4.8</h3><p>Avg Rating</p></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-head">
+          <h2>Most Loved Indian Destinations</h2>
+          <p>Inspired by top tourism portals, redesigned with modern card UI and wider India coverage.</p>
+        </div>
+        <div class="destinations">
+          <article class="card">
+            <div class="card-content">
+              <h3>Kashmir Valleys</h3>
+              <p>Snow peaks, lake stays, and scenic gondola rides.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Kerala Backwaters</h3>
+              <p>Houseboats, ayurveda, lush canals and spice trails.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Rajasthan Heritage</h3>
+              <p>Palaces, desert safaris, and royal architecture.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Northeast Discovery</h3>
+              <p>Cloud valleys, living root bridges, vibrant tribes.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Goa Coastline</h3>
+              <p>Beach stays, nightlife, watersports and heritage lanes.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Varanasi Spiritual Trail</h3>
+              <p>Ghat rituals, river cruises, and old-city heritage walks.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Himachal Escapes</h3>
+              <p>Mountain villages, adventure sports, and scenic drives.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Andaman Islands</h3>
+              <p>Coral beaches, diving, island hopping, and sunset points.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Ladakh Adventure</h3>
+              <p>High passes, monasteries, and unforgettable road journeys.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Udaipur Lakes</h3>
+              <p>Romantic lake views, palaces, and sunset boat tours.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Rann of Kutch</h3>
+              <p>White desert festival, folk culture, and night skies.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-content">
+              <h3>Hampi Heritage</h3>
+              <p>Ancient ruins, boulder landscapes, and temple trails.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+        <section class="section reveal" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Tourism Visual Stories</h2>
+          <p>Click a place image to open exact details for that selected destination.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-item" data-key="agra"><img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg" alt="Agra Taj Mahal"><p>Agra</p></article>
+          <article class="gallery-item" data-key="jaipur"><img src="https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg" alt="Jaipur Hawa Mahal"><p>Jaipur</p></article>
+          <article class="gallery-item" data-key="kerala"><img src="https://c.ndtvimg.com/2025-08/tv011i6g_kerala-backwaters_625x300_18_August_25.jpeg?im=FeatureCrop,algorithm=dnn,width=1200,height=738" alt="Kerala Backwaters"><p>Kerala</p></article>
+          <article class="gallery-item" data-key="goa"><img src="https://www.tourmyindia.com/states/goa/image/beaches-goa.webp" alt="Goa Beach"><p>Goa</p></article>
+          <article class="gallery-item" data-key="himalaya"><img src="https://cdn.britannica.com/74/114874-050-6E04C88C/North-Face-Mount-Everest-Tibet-Autonomous-Region.jpg" alt="Himalayas"><p>Himalayas</p></article>
+          <article class="gallery-item" data-key="rajasthan"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCImT_PawqzNA2vePuCcAt21RkPOH-6p_RQQ&s" alt="Rajasthan Fort"><p>Rajasthan</p></article>
+        </div>
+        <div class="place-details" id="placeDetailsBox">
+          <img id="placeDetailsImage" src="" alt="Selected place">
+          <div>
+            <h4 id="placeDetailsTitle">Select any place image</h4>
+            <p id="placeDetailsBest">Best time: --</p>
+            <p id="placeDetailsNote">Place details will open here after your click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="experiences">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for New-Generation Travelers</h2>
+          <p>Fast planning, community curation, and meaningful local impact.</p>
+        </div>
+        <div class="experiences">
+          <article class="experience">
+            <h3>Live Availability UI</h3>
+            <p>Browse high-demand spots with interactive, real-time style availability blocks and quick booking actions.</p>
+          </article>
+          <article class="experience">
+            <h3>Culture-First Experiences</h3>
+            <p>Discover local cuisines, art villages, festivals, and workshops with verified community hosts.</p>
+          </article>
+          <article class="experience">
+            <h3>Group + Solo Friendly</h3>
+            <p>Flexible plans for solo backpackers, couples, families, and digital nomads with budget controls.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <div class="container">
+        <div class="itinerary">
+          <h2>Tourism Plans by Trip Duration</h2>
+          <p>Choose a plan style and duration, then personalize destinations and budget.</p>
+          <div class="plan-grid">
+            <article class="plan-card">
+              <h3>3-Day City Break</h3>
+              <p>Best for quick holidays and weekend escapes.</p>
+              <ul>
+                <li>Delhi + Agra heritage circuit</li>
+                <li>Bengaluru + Mysuru culture route</li>
+                <li>Mumbai + Alibaug short coastal plan</li>
+              </ul>
+            </article>
+            <article class="plan-card">
+              <h3>7-Day Explorer</h3>
+              <p>Balanced pace with culture, food, and nature.</p>
+              <ul>
+                <li>Rajasthan forts and desert nights</li>
+                <li>Kerala hills + backwaters combo</li>
+                <li>Himachal road trip with local stays</li>
+              </ul>
+            </article>
+            <article class="plan-card">
+              <h3>12-Day Grand India</h3>
+              <p>Multi-state route for first-time India travelers.</p>
+              <ul>
+                <li>Golden Triangle + Varanasi extension</li>
+                <li>Northeast Meghalaya + Assam trail</li>
+                <li>Goa + Hampi + Gokarna heritage coast</li>
+              </ul>
+            </article>
+          </div>
+          <h2>Sample 4-Day Golden Triangle Plan</h2>
+          <p>Delhi, Agra, Jaipur with optimized travel windows and iconic highlights.</p>
+          <div class="timeline">
+            <article class="day"><strong>Day 1</strong><p>Delhi arrival, food walk, Qutub complex.</p></article>
+            <article class="day"><strong>Day 2</strong><p>Sunrise Taj Mahal, Agra Fort, evening transfer.</p></article>
+            <article class="day"><strong>Day 3</strong><p>Amber Fort, city palace, local market trails.</p></article>
+            <article class="day"><strong>Day 4</strong><p>Craft village stop, return and departure.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+        <section class="section reveal" id="booking-flow">
+      <div class="container">
+        <div class="booking-flow">
+          <div class="section-head">
+            <h2>Transport, Payment, and Live Tracking</h2>
+            <p>Select cities, transport, auto budget, payment mode, and track movement updates.</p>
+          </div>
+
+          <div class="flow-grid">
+            <article class="flow-card">
+              <h3>1) Trip Details (Select Route)</h3>
+              <div class="flow-fields">
+                <div>
+                  <label class="field-label" for="fromCity">Traveling From</label>
+                  <select class="input" id="fromCity">
+                    <option value="Delhi">Delhi</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Jaipur">Jaipur</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Goa">Goa</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="toCity">Traveling To</label>
+                  <select class="input" id="toCity">
+                    <option value="Jaipur">Jaipur</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Kochi">Kochi</option>
+                    <option value="Goa">Goa</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="transportType">Select Transport</label>
+                  <select class="input" id="transportType">
+                    <option value="Flight">&#9992; Flight</option>
+                    <option value="Train">&#128646; Train</option>
+                    <option value="Bus">&#128652; Bus</option>
+                    <option value="Cab">&#128662; Cab</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="travelDate">Travel Date</label>
+                  <input class="input" id="travelDate" type="date">
+                </div>
+              </div>
+
+              <div class="preview-box" id="tripAutoSummary">Distance: -- km | Fare: INR -- | ETA: --</div>
+              <div class="budget-grid">
+                <div class="budget-item"><b>Flight</b>Base 1500 + INR 6/km</div>
+                <div class="budget-item"><b>Train</b>Base 250 + INR 1.2/km</div>
+                <div class="budget-item"><b>Bus</b>Base 200 + INR 1.0/km</div>
+                <div class="budget-item"><b>Cab</b>Base 500 + INR 10/km</div>
+              </div>
+            </article>
+
+            <article class="flow-card payment-card">
+              <div class="payment-head">
+                <h3>2) Payment Option</h3>
+                <span class="amount-chip" id="liveFareChip">INR 0</span>
+              </div>
+              <p class="secure-note">Secure checkout with instant confirmation and encrypted details.</p>
+              <div class="payment-toggle">
+                <button class="pay-mode active" type="button" data-mode="upi">UPI QR / VPA</button>
+                <button class="pay-mode" type="button" data-mode="card">Credit / Debit Card</button>
+              </div>
+
+              <div id="upiPanel" class="pay-panel active">
+                <div class="flow-fields">
+                  <div>
+                    <label class="field-label" for="upiId">UPI ID</label>
+                    <input class="input" id="upiId" type="text" placeholder="name@bank">
+                  </div>
+                  <div>
+                    <label class="field-label" for="upiName">Account Holder Name</label>
+                    <input class="input" id="upiName" type="text" placeholder="Full name">
+                  </div>
+                  <div>
+                    <label class="field-label">Auto Fare (INR)</label>
+                    <input class="input" id="upiAmountAuto" type="text" readonly>
+                  </div>
+                </div>
+                <div class="preview-box" id="upiPreview">UPI Preview: waiting for details...</div>
+              </div>
+
+              <div id="cardPanel" class="pay-panel">
+                <div class="flow-fields">
+                  <div>
+                    <label class="field-label" for="cardName">Card Holder Name</label>
+                    <input class="input" id="cardName" type="text" placeholder="Name on card">
+                  </div>
+                  <div>
+                    <label class="field-label" for="cardNumber">Card Number</label>
+                    <input class="input" id="cardNumber" type="text" maxlength="19" placeholder="1234 5678 9012 3456">
+                  </div>
+                  <div class="search-row">
+                    <div>
+                      <label class="field-label" for="cardExpiry">Expiry (MM/YY)</label>
+                      <input class="input" id="cardExpiry" type="text" maxlength="5" placeholder="08/29">
+                    </div>
+                    <div>
+                      <label class="field-label" for="cardCvv">CVV</label>
+                      <input class="input" id="cardCvv" type="password" maxlength="3" placeholder="123">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label">Auto Fare (INR)</label>
+                    <input class="input" id="cardAmountAuto" type="text" readonly>
+                  </div>
+                </div>
+                <div class="preview-box" id="cardPreview">Card Preview: waiting for details...</div>
+              </div>
+
+              <div class="hero-cta">
+                <button class="btn btn-primary" id="payNowBtn" type="button">Pay Now (5 sec)</button>
+              </div>
+              <div class="payment-status" id="paymentStatus"></div>
+            </article>
+          </div>
+
+          <article class="flow-card tracker">
+            <h3>3) Live Tracking of Selected Transport</h3>
+            <p><span class="transport-logo" id="transportLogo">&#9992;</span><b id="transportLabel">Flight</b></p>
+            <span class="badge" id="trackBadge">Awaiting payment</span>
+            <div class="track-line"><div class="track-fill" id="trackFill"></div></div>
+            <p id="trackText">Complete payment to start live transport tracking.</p>
+            <p id="routeText">Route: --</p>
+            <p id="etaText">ETA: --</p>
+            <p id="notifyText">Notification: waiting to start.</p>
+
+            <div class="food-grid">
+              <div class="food-box">
+                <h4>North Indian Food</h4>
+                <ul id="northFood"></ul>
+              </div>
+              <div class="food-box">
+                <h4>South Indian Food</h4>
+                <ul id="southFood"></ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Traveler Voices</h2>
+          <p>Designed like modern review-driven travel products.</p>
+        </div>
+        <div class="reviews">
+          <article class="review">
+            <p>"The interface felt premium and quick. We finalized a Kashmir plan in under 20 minutes."</p>
+            <b>Riya, Bengaluru</b>
+          </article>
+          <article class="review">
+            <p>"Loved the clean layout, transparent budgets, and curated local experiences in Kerala."</p>
+            <b>Aman, Delhi</b>
+          </article>
+          <article class="review">
+            <p>"Perfect for younger travelers. The cards, visuals, and itinerary flow are super intuitive."</p>
+            <b>Neha, Mumbai</b>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers before you start your India journey.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>What is the best month for Indian tourism?</summary>
+            <p>October to March is ideal for most regions, while hill and monsoon circuits vary by state.</p>
+          </details>
+          <details>
+            <summary>Can I build a low-budget trip plan?</summary>
+            <p>Yes, you can filter by budget and mix local transport, hostel stays, and short curated activities.</p>
+          </details>
+          <details>
+            <summary>Do you support family and solo travel plans?</summary>
+            <p>Both are supported with custom itinerary formats and flexible accommodation options.</p>
+          </details>
+        </div>
+
+        <div class="newsletter">
+          <div>
+            <h3>Get weekly Indian travel inspiration</h3>
+            <p>Routes, offers, hidden gems, and cultural event alerts.</p>
+          </div>
+          <div class="hero-cta">
+            <input class="input" id="newsletterEmail" type="email" placeholder="Enter your email">
+            <button class="btn btn-primary" id="subscribeBtn" type="button">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>IncredibleIndia Next | Designed for modern Indian tourism experiences.</p>
+    </div>
+  </footer>
+    <script>
+    (function () {
+      var mode = "upi";
+      var trackerTimer = null;
+      var trackerProgress = 0;
+      var activeAmount = 0;
+      var activeDistance = 0;
+      var activeEta = 0;
+
+      var cityCoords = {
+        Delhi: [28.6139, 77.2090],
+        Mumbai: [19.0760, 72.8777],
+        Bengaluru: [12.9716, 77.5946],
+        Hyderabad: [17.3850, 78.4867],
+        Chennai: [13.0827, 80.2707],
+        Kolkata: [22.5726, 88.3639],
+        Jaipur: [26.9124, 75.7873],
+        Kochi: [9.9312, 76.2673],
+        Goa: [15.2993, 74.1240]
+      };
+
+      var transportMeta = {
+        Flight: { logo: "\u2708", rate: 6.0, base: 1500, speedKmph: 700, minEta: 60 },
+        Train: { logo: "\uD83D\uDE86", rate: 1.2, base: 250, speedKmph: 80, minEta: 1 },
+        Bus: { logo: "\uD83D\uDE8C", rate: 1.0, base: 200, speedKmph: 50, minEta: 1 },
+        Cab: { logo: "\uD83D\uDE95", rate: 10.0, base: 500, speedKmph: 45, minEta: 1 }
+      };
+
+
+      var placeCatalog = {
+        agra: {
+          title: "Agra - Taj Mahal",
+          best: "October to March",
+          note: "Sunrise Taj Mahal, Agra Fort, and Mughal heritage walk.",
+          image: "https://upload.wikimedia.org/wikipedia/commons/d/da/Taj-Mahal.jpg"
+        },
+        jaipur: {
+          title: "Jaipur - Pink City",
+          best: "November to February",
+          note: "Hawa Mahal, Amer Fort, city palaces and local markets.",
+          image: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Hawa_Mahal_2011.jpg"
+        },
+        kerala: {
+          title: "Kerala - Backwaters",
+          best: "September to March",
+          note: "Alleppey houseboats, lagoons, coconut groves and village life.",
+          image: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Kerala_Backwaters.jpg"
+        },
+        goa: {
+          title: "Goa - Coastal Escape",
+          best: "November to February",
+          note: "Beaches, old Goa churches, cafes and sunset coastline drives.",
+          image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Goa_beach_view.jpg"
+        },
+        himalaya: {
+          title: "Himalayas - Snow Trails",
+          best: "March to June",
+          note: "Mountain views, valley drives, cool weather and trekking routes.",
+          image: "https://imgcld.yatra.com/ytimages/image/upload/v1517480778/AdvNation/ANN_DES95/ann_top_Ladakh_buV00Q.jpg"
+        },
+        rajasthan: {
+          title: "Rajasthan - Fort Routes",
+          best: "October to March",
+          note: "Jaisalmer forts, desert camps, folk music and heritage streets.",
+          image: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Jaisalmer_Fort.jpg"
+        }
+      };
+      var foodByTransport = {
+        Flight: {
+          north: ["Paneer Tikka Wrap", "Aloo Paratha Roll", "Masala Chai"],
+          south: ["Mini Idli Box", "Lemon Rice", "Filter Coffee"]
+        },
+        Train: {
+          north: ["Rajma Chawal", "Veg Biryani", "Samosa + Chai"],
+          south: ["Curd Rice", "Medu Vada", "Tomato Rice"]
+        },
+        Bus: {
+          north: ["Chole Kulche", "Thepla Roll", "Kachori"],
+          south: ["Masala Dosa", "Upma", "Pongal"]
+        },
+        Cab: {
+          north: ["Stuffed Paratha", "Poha", "Lassi"],
+          south: ["Podi Idli", "Appam", "Coconut Water"]
+        }
+      };
+
+      function byId(id) { return document.getElementById(id); }
+      function value(id) { return (byId(id).value || "").trim(); }
+
+      function notifyUser(message) {
+        byId("notifyText").textContent = "Notification: " + message;
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(message);
+        }
+      }
+
+      function requestNotificationPermission() {
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission();
+        }
+      }
+
+      function toRad(v) { return v * (Math.PI / 180); }
+
+      function getDistanceKm(from, to) {
+        if (!cityCoords[from] || !cityCoords[to]) return 0;
+        var c1 = cityCoords[from];
+        var c2 = cityCoords[to];
+        var r = 6371;
+        var dLat = toRad(c2[0] - c1[0]);
+        var dLon = toRad(c2[1] - c1[1]);
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(c1[0])) * Math.cos(toRad(c2[0])) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.max(1, Math.round(r * c));
+      }
+
+      function getEtaMinutes(distance, transport) {
+        var meta = transportMeta[transport];
+        var computed = Math.ceil((distance / meta.speedKmph) * 60);
+        return Math.max(meta.minEta, computed);
+      }
+
+      function getFare(distance, transport) {
+        var meta = transportMeta[transport];
+        return Math.round(meta.base + distance * meta.rate);
+      }
+
+      function maskedCard(num) {
+        var digits = num.replace(/\D/g, "");
+        if (!digits) return "XXXX XXXX XXXX XXXX";
+        return "XXXX XXXX XXXX " + digits.slice(-4);
+      }
+
+      function formatCardInput() {
+        var input = byId("cardNumber");
+        var digits = input.value.replace(/\D/g, "").slice(0, 16);
+        input.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      }
+
+      function formatExpiryInput() {
+        var input = byId("cardExpiry");
+        var digits = input.value.replace(/\D/g, "").slice(0, 4);
+        input.value = digits.length >= 3 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+      }
+
+      function updateFoodLists(transport) {
+        var foods = foodByTransport[transport];
+        byId("northFood").innerHTML = foods.north.map(function (f) { return "<li>" + f + "</li>"; }).join("");
+        byId("southFood").innerHTML = foods.south.map(function (f) { return "<li>" + f + "</li>"; }).join("");
+      }
+
+      function updateTripCalculation() {
+        var from = value("fromCity");
+        var to = value("toCity");
+        var transport = value("transportType");
+
+        if (!from || !to || from === to) {
+          byId("tripAutoSummary").textContent = "Distance: -- km | Fare: INR -- | ETA: --";
+          byId("upiAmountAuto").value = "";
+          byId("cardAmountAuto").value = "";
+          return;
+        }
+
+        activeDistance = getDistanceKm(from, to);
+        activeAmount = getFare(activeDistance, transport);
+        activeEta = getEtaMinutes(activeDistance, transport);
+
+        byId("tripAutoSummary").textContent = "Distance: " + activeDistance + " km | Fare: INR " + activeAmount + " | ETA: " + activeEta + " min";
+        if (byId("liveFareChip")) byId("liveFareChip").textContent = "INR " + activeAmount;
+        byId("upiAmountAuto").value = activeAmount;
+        byId("cardAmountAuto").value = activeAmount;
+
+        byId("transportLogo").textContent = transportMeta[transport].logo;
+        byId("transportLabel").textContent = transport;
+        byId("etaText").textContent = "ETA: " + activeEta + " minutes";
+        updateFoodLists(transport);
+        updatePreviews();
+      }
+
+      function updatePreviews() {
+        var uId = value("upiId") || "name@bank";
+        var uName = value("upiName") || "Account holder";
+        byId("upiPreview").textContent = "UPI Preview: " + uName + " | " + uId + " | INR " + (activeAmount || 0);
+
+        var cName = value("cardName") || "Card Holder";
+        var cNum = maskedCard(value("cardNumber"));
+        var cExp = value("cardExpiry") || "MM/YY";
+        byId("cardPreview").textContent = "Card Preview: " + cName + " | " + cNum + " | Exp " + cExp + " | INR " + (activeAmount || 0);
+      }
+
+      function switchMode(newMode) {
+        mode = newMode;
+        document.querySelectorAll(".pay-mode").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-mode") === newMode);
+        });
+        byId("upiPanel").classList.toggle("active", newMode === "upi");
+        byId("cardPanel").classList.toggle("active", newMode === "card");
+      }
+
+      function getSimulationSeconds(etaMinutes, transport) {
+        var base = transport === "Flight" ? 60 : Math.max(20, Math.round(etaMinutes * 0.6));
+        return Math.min(120, base);
+      }
+
+      function startTracking() {
+        if (trackerTimer) clearInterval(trackerTimer);
+        trackerProgress = 0;
+
+        var from = value("fromCity");
+        var to = value("toCity");
+        var transport = value("transportType");
+        var simSeconds = getSimulationSeconds(activeEta, transport);
+        var tickMs = 1000;
+        var totalTicks = Math.max(10, Math.floor((simSeconds * 1000) / tickMs));
+        var step = 100 / totalTicks;
+
+        byId("routeText").textContent = "Route: " + from + " -> " + to + " | " + transport + " " + transportMeta[transport].logo;
+        byId("trackBadge").textContent = "Tracking active";
+        byId("trackText").textContent = transport + " scheduled. Waiting to move.";
+        byId("etaText").textContent = "ETA: " + activeEta + " minutes";
+        byId("trackFill").style.width = "0%";
+
+        notifyUser(transport + " for " + from + " to " + to + " has started moving.");
+
+        trackerTimer = setInterval(function () {
+          trackerProgress += step;
+          if (trackerProgress > 100) trackerProgress = 100;
+          byId("trackFill").style.width = trackerProgress.toFixed(1) + "%";
+
+          if (trackerProgress < 10) {
+            byId("trackText").textContent = transport + " at origin station/terminal.";
+          } else if (trackerProgress < 70) {
+            byId("trackText").textContent = transport + " is moving towards destination.";
+          } else if (trackerProgress < 100) {
+            byId("trackText").textContent = transport + " nearing destination stop.";
+          } else {
+            byId("trackText").textContent = transport + " reached destination and stopped.";
+            byId("trackBadge").textContent = "Arrived";
+            notifyUser(transport + " has reached and stopped at destination.");
+            clearInterval(trackerTimer);
+          }
+        }, tickMs);
+      }
+
+      function validatePayment() {
+        if (!value("fromCity") || !value("toCity") || value("fromCity") === value("toCity")) {
+          return "Please select different from/to cities.";
+        }
+        if (!activeAmount) {
+          return "Trip amount could not be calculated. Please reselect route.";
+        }
+
+        if (mode === "upi") {
+          if (!value("upiId") || !value("upiName")) return "Please fill all UPI details.";
+          if (!value("upiId").includes("@")) return "Please enter a valid UPI ID.";
+        } else {
+          var cardDigits = value("cardNumber").replace(/\D/g, "");
+          if (!value("cardName") || !value("cardExpiry") || !value("cardCvv") || cardDigits.length < 16) {
+            return "Please fill all valid card details.";
+          }
+        }
+        return "";
+      }
+
+      function setStatus(text, ok) {
+        var el = byId("paymentStatus");
+        el.style.display = "block";
+        if (ok) {
+          el.className = "payment-status success";
+          el.textContent = text;
+        } else {
+          el.className = "payment-status";
+          el.style.background = "#ffe9e9";
+          el.style.border = "1px solid #f2b1b1";
+          el.style.color = "#8f1f1f";
+          el.textContent = text;
+        }
+      }
+
+      function smoothTo(id) {
+        var el = byId(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function wireButtons() {
+        byId("planTripBtn").addEventListener("click", function (e) { e.preventDefault(); smoothTo("booking-flow"); });
+        byId("startExploreBtn").addEventListener("click", function (e) { e.preventDefault(); smoothTo("destinations"); });
+        byId("viewPlanBtn").addEventListener("click", function (e) { e.preventDefault(); smoothTo("itinerary"); });
+
+        byId("findRouteBtn").addEventListener("click", function () {
+          smoothTo("booking-flow");
+          setStatus("Trip assistant ready. Select your from/to cities and transport.", true);
+        });
+
+        byId("subscribeBtn").addEventListener("click", function () {
+          var email = value("newsletterEmail");
+          if (!email || email.indexOf("@") === -1) {
+            alert("Please enter a valid email to subscribe.");
+            return;
+          }
+          alert("Subscribed successfully for travel updates.");
+        });
+      }
+
+      document.querySelectorAll(".pay-mode").forEach(function (btn) {
+        btn.addEventListener("click", function () { switchMode(btn.getAttribute("data-mode")); });
+      });
+
+      ["fromCity", "toCity", "transportType", "travelDate"].forEach(function (id) {
+        byId(id).addEventListener("change", updateTripCalculation);
+      });
+
+      ["upiId", "upiName", "cardName", "cardNumber", "cardExpiry", "cardCvv"].forEach(function (id) {
+        byId(id).addEventListener("input", function () {
+          if (id === "cardNumber") formatCardInput();
+          if (id === "cardExpiry") formatExpiryInput();
+          updatePreviews();
+        });
+      });
+
+      byId("payNowBtn").addEventListener("click", function () {
+        var err = validatePayment();
+        if (err) {
+          setStatus(err, false);
+          return;
+        }
+
+        var btn = byId("payNowBtn");
+        btn.disabled = true;
+        btn.textContent = "Processing payment...";
+        setStatus("Payment is processing. Please wait 5 seconds...", true);
+
+        setTimeout(function () {
+          btn.disabled = false;
+          btn.textContent = "Pay Now (5 sec)";
+          setStatus("Payment done successfully. Notification sent: Payment done.", true);
+          notifyUser("Payment done for INR " + activeAmount + ". Tracking started.");
+          startTracking();
+        }, 5000);
+      });
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
+
+      var galleryGrid = document.querySelector(".gallery-grid");
+      if (galleryGrid) {
+        galleryGrid.addEventListener("click", function (event) {
+          var item = event.target.closest(".gallery-item");
+          if (!item) return;
+
+          var key = item.getAttribute("data-key");
+          var place = placeCatalog[key];
+          if (!place) return;
+
+          document.querySelectorAll(".gallery-item").forEach(function (x) {
+            x.classList.remove("active");
+          });
+          item.classList.add("active");
+
+          byId("placeDetailsBox").classList.add("show");
+          byId("placeDetailsTitle").textContent = place.title;
+          byId("placeDetailsBest").textContent = "Best time: " + place.best;
+          byId("placeDetailsNote").textContent = place.note;
+          byId("placeDetailsImage").src = place.image;
+          byId("placeDetailsImage").alt = place.title;
+        });
+      }
+
+      requestNotificationPermission();
+      wireButtons();
+      updateTripCalculation();
+      updatePreviews();
+    })();
+  </script>
+</body>
+</html>
+
